@@ -1,52 +1,38 @@
 name: Portfolio
-
 on:
   push:
     branches: [master]
-    paths: ['Kosyakov_Website*.zip']
+    paths: ['Kosyakov_Website*.zip', '.gitverse/workflows/html_js.yaml']
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
+      - uses: actions/checkout@v4
       - name: Prepare portfolio
         run: |
           set -eu
           set -- Kosyakov_Website*.zip
           test "$#" -eq 1
           test -f "$1"
-          unzip -q "$1" -d public
+          unzip -q "$1" index.html site.css site.js 'media/*' -d public
           test -s public/index.html
           test -s public/site.css
           test -s public/site.js
           test -s public/media/song.mp4
           test -s public/media/tideline-cover.webp
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
-        with:
-          path: public
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-
-    steps:
-      # Go необходим для выполнения deploy-pages
-      - name: Setup Go
-        uses: actions/setup-go@v4
-        with:
-          go-version: '>=1.23'
-
-      - name: Deploy to GitVerse Pages
-        id: deployment
-        uses: actions/deploy-pages@v1
-        with:
-          artifact_name: gitverse-pages
-
-      - name: Print deploy URL
-        run: echo "🌐 page_url = ${{ steps.deployment.outputs.page_url }}"
+      - name: Publish static files to pages branch
+        run: |
+          set -eu
+          git config user.name "Portfolio CI"
+          git config user.email "portfolio-ci@users.noreply.gitverse.ru"
+          git add -f -- public
+          tree=$(git write-tree --prefix=public/)
+          set --
+          if git ls-remote --exit-code --heads origin refs/heads/pages >/dev/null; then
+            git fetch --no-tags origin refs/heads/pages
+            set -- -p FETCH_HEAD
+          fi
+          commit=$(git commit-tree "$tree" "$@" -m "Portfolio from $(git rev-parse --short HEAD)")
+          git push origin "$commit:refs/heads/pages"
