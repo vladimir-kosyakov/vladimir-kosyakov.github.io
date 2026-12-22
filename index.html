@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#191615">
+<title>Владимир Косяков · AI-фотограф и графический дизайнер</title>
+<meta name="description" content="Портфолио Владимира Косякова. Нейрофотосессии, предметная съёмка, рекламные концепции и дизайн для брендов.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%231a1615'/%3E%3Cpath d='M20 2Q20 20 38 20Q20 20 20 38Q20 20 2 20Q20 20 20 2' fill='%23f6b89d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.35"/></symbol>
+<symbol id="star" viewBox="0 0 36 36"><path d="M18 0C19.6 13.5 22.5 16.4 36 18C22.5 19.6 19.6 22.5 18 36C16.4 22.5 13.5 19.6 0 18C13.5 16.4 16.4 13.5 18 0" fill="currentColor"/></symbol>
+</defs></svg>
+<header>
+<a href="#top" class="logo" aria-label="Владимир Косяков, на главную">VK<svg><use href="#star"/></svg></a>
+<nav id="links"><a href="#works">Проекты</a><a href="#about">Обо мне</a><a href="#contact">Контакты</a></nav>
+<a class="write" href="https://t.me/Irbis2486" target="_blank" rel="noopener">Написать<svg class="up"><use href="#arr"/></svg></a>
+<button id="menu" aria-label="Меню" aria-controls="links" aria-expanded="false"><i></i><i></i></button>
+</header>
+<main id="top">
+<section id="hero" aria-label="Избранные серии">
+<div class="backdrop" id="backdrop"></div>
+<div class="signature">
+<div class="label"><svg><use href="#star"/></svg>AI-фотограф <b>/</b> Графический дизайнер</div>
+<h1>Владимир<br><em>Косяков</em></h1>
+<a href="#works" class="explore">Смотреть проекты <svg><use href="#arr"/></svg></a>
+</div>
+<div class="bar">
+<div aria-live="polite"><a id="featured" href="#burgundy"></a></div>
+<div class="controls">
+<span class="meter"><span id="count">01</span><i></i>03</span>
+<button class="circle" id="prev" aria-label="Предыдущий кадр"><svg class="left"><use href="#arr"/></svg></button>
+<button class="circle" id="next" aria-label="Следующий кадр"><svg><use href="#arr"/></svg></button>
+</div></div>
+</section>
+<section class="pad" id="works">
+<div class="headline"><h2>Избранные <em>проекты</em></h2><sup>(06)</sup></div>
+<div id="cards"></div>
+</section>
+<section class="pad" id="about">
+<div class="bio"><div><span class="label"><svg><use href="#star"/></svg>Обо мне</span><h2>Владимир<br><em>Косяков</em></h2></div>
+<div class="words"><p>Я графический дизайнер и AI-фотограф из Жуковского. Создаю съёмки одежды, рекламные образы и короткие ролики для брендов.</p>
+<p>В работе с одеждой начинаю с самой вещи. Смотрю, как ведёт себя ткань, где проходит шов, как ложатся складки. Затем подбираю модель, свет и локацию. В финале сверяю кадры с исходником и дорабатываю их в Photoshop.</p>
+<p>У меня есть опыт работы с брендами одежды на фрилансе и с контентом для Ozon и Wildberries. Разрабатываю собственные инструменты для локального редактирования изображений.</p>
+<a class="line" href="https://hh.ru/resume/c3ec0954ff0bccace00039ed1f635048447563" target="_blank" rel="noopener">Резюме на hh.ru <svg class="up"><use href="#arr"/></svg></a>
+</div></div></section>
+</main>
+<article id="case" hidden></article>
+<footer id="contact" class="pad">
+<div class="label"><svg><use href="#star"/></svg>Контакты</div>
+<h2>Обсудим <em>проект?</em></h2>
+<div class="social"><a class="line" href="https://t.me/Irbis2486" target="_blank" rel="noopener">Telegram <svg class="up"><use href="#arr"/></svg></a><a class="line" href="mailto:vladimirirbis2487@gmail.com">vladimirirbis2487@gmail.com <svg class="up"><use href="#arr"/></svg></a></div>
+<div class="base"><span>© Владимир Косяков, 2026</span><button id="back">Наверх <svg><use href="#arr"/></svg></button></div>
+</footer>
+<dialog id="viewer" aria-label="Просмотр фотографий">
+<div class="vtools"><span id="number"></span><button id="close" class="circle" aria-label="Закрыть">×</button></div>
+<img id="large" alt="">
+<div class="vtools"><button id="before" class="circle" aria-label="Предыдущее фото"><svg class="left"><use href="#arr"/></svg></button><span id="alt"></span><button id="after" class="circle" aria-label="Следующее фото"><svg><use href="#arr"/></svg></button></div>
+</dialog>
+<script src="./site.js"></script>
+</body></html>
