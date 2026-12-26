@@ -337,8 +337,8 @@ h1{font-size:min(20.6vw,11.4vh)}
 .vtitle strong{display:inline-flex;align-items:center;gap:1em;margin-top:3.9vw;border-bottom:1px solid #fffa;padding-bottom:7px;font-size:clamp(14px,1.1vw,22px);font-weight:400}
 .vtitle svg{width:1em;height:1em}
 .portraits,.panorama,.finale{margin-bottom:4vw;gap:2vw}
-.portraits img,.finale img{aspect-ratio:3/4}
-.panorama img{aspect-ratio:3840/2161}
+.portraits img,.finale img{aspect-ratio:auto 3/4}
+.panorama img{aspect-ratio:auto 3840/2161}
 .finale{max-width:45%;margin-inline:auto}
 .sheet{border-top:var(--thin);margin:6vw 0 0;padding-top:5vw;display:grid;grid-template-columns:4fr 6fr;align-items:center;gap:6vw}
 .sheet svg{color:#914239}
