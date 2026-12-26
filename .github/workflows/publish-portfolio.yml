@@ -31,6 +31,9 @@ jobs:
           test -s media/vanta.mp4
           test -s media/song.mp4
           test -s media/card-C2.webp
+          # Use the natural photo ratio once loaded, retaining placeholders for lazy images.
+          sed -i -E '/^\.(portraits img,\.finale img|panorama img)\{aspect-ratio:[0-9]/s/aspect-ratio:/aspect-ratio:auto /' site.css
+          sed -i 's/site[.]css?v=261226-100/site.css?v=261226-101/' index.html
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -- index.html site.css site.js media
