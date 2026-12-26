@@ -1,0 +1,44 @@
+name: Publish portfolio from GitVerse
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: SHA-256 of the reviewed portfolio archive
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: pages
+      - name: Verify portfolio and update the pages branch
+        env:
+          ARCHIVE_SHA256: ${{ inputs.sha256 }}
+        run: |
+          set -euo pipefail
+          [[ "$ARCHIVE_SHA256" =~ ^[a-f0-9]{64}$ ]]
+          base=https://gitverse.ru/api/repos/vladimir-kosyakov/vladimir-kosyakov/raw/branch/master
+          curl --fail --location --retry 3 --max-time 180 "$base/Kosyakov_Website.zip" -o "$RUNNER_TEMP/site.zip"
+          echo "$ARCHIVE_SHA256  $RUNNER_TEMP/site.zip" | sha256sum -c -
+          unzip -qo "$RUNNER_TEMP/site.zip" index.html site.css site.js 'media/*'
+          test -s media/vanta.mp4
+          test -s media/song.mp4
+          test -s media/card-C2.webp
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- index.html site.css site.js media
+          if ! git diff --cached --quiet; then
+            git commit -m "Update portfolio from verified GitVerse archive"
+            git push origin HEAD:pages
+          fi
+      - name: Request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
