@@ -46,19 +46,27 @@ function setGroup(id){
 }
 setGroup('works');
 $('#cards').addEventListener('click',e=>{const a=e.target.closest('a');if(a){fromCard=a.hash.slice(1);history.replaceState({restoreCard:fromCard},'')}});
-const featured=[['cover','burgundy'],['j20','denim'],['tideline-cover','tideline']];
+const featured=[
+ ['cover','burgundy','s0'],
+ ['tideline-cover','tideline','s2'],
+ ['N6','north-wind','portrait'],
+ ['vanta-cover','vanta','watch']
+];
+const meter=$('.meter');
+meter.lastChild.textContent=two(featured.length);
+meter.style.setProperty('--total',featured.length);
 
 let current=0,photos=[],active=0,homeTitle=document.title;
 const dialog=$('#viewer');
-$('#backdrop').innerHTML=featured.map(([n],i)=>'<img draggable="false" alt="" class="slide s'+i+'" fetchpriority="'+(i?'low':'high')+'" src="'+img('card-'+n)+'">').join('');
+$('#backdrop').innerHTML=featured.map(([n,,style],i)=>'<img draggable="false" alt="" class="slide '+style+'" fetchpriority="'+(i?'low':'high')+'" src="'+img('card-'+n)+'">').join('');
 function showSlide(i){
  current=(i+featured.length)%featured.length;
  all('.slide').forEach((x,j)=>x.classList.toggle('on',j===current));
  const p=projects.find(p=>p.id===featured[current][1]);
- $('#count').textContent='0'+(current+1);
- $('.meter').style.setProperty('--step',current*100+'%');
+ $('#count').textContent=two(current+1);
+ meter.style.setProperty('--step',current*100+'%');
  $('#featured').href='#'+p.id;
- $('#featured').innerHTML=p.title+arrow();
+ $('#featured').innerHTML=p.title+(p.id==='vanta'?' · Смотреть фильм':'')+arrow();
 }
 showSlide(0);
 $('#prev').onclick=()=>showSlide(current-1);
