@@ -521,3 +521,17 @@ body:has(dialog[open]) #back,body:has(header.open) #back{visibility:hidden;point
 #viewer #shot #detail{max-width:none;max-height:none}#viewer #shot{overflow:hidden}
 
 #viewer #viewport.native-size #shot{cursor:default}#viewer #zoom:disabled{opacity:.4;cursor:default;pointer-events:none}
+/* XT-6 Elements */
+#cards .card-xt6{grid-column:1/-1}
+#cards .card .cover-xt6{aspect-ratio:16/9;background:#2c353b}
+#cards .cover-xt6 img{object-position:50% 52%}
+#case .xt6-pair img{aspect-ratio:auto 1537/1920}
+#case .xt6-wide img{aspect-ratio:auto 1920/1081}
+#case:has(.xt6-wide)>h2,.card-xt6 h3,.forward[href="#xt6"] h3{letter-spacing:-.035em}
+@media(min-width:761px){
+ #cards[data-group=product] .card:is(.card-xt6,.card-tideline){grid-column:span 3}
+}
+@media(max-width:760px){
+ #cards[data-group=product] .card .cover-tideline{aspect-ratio:16/9}
+ #case:has(.xt6-wide)>h2{font-size:12vw}
+}
